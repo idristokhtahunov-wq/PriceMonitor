@@ -1,22 +1,45 @@
+
 from bs4 import BeautifulSoup
 
 
-html = """
-<html>
-    <body>
-        <div class="product">
-            <h1>Игровая мышь</h1>
+def test_price_found():
+    html = """
+    <html>
+        <body>
             <span class="price">15 990 ₸</span>
-        </div>
-    </body>
-</html>
-"""
+        </body>
+    </html>
+    """
 
-soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")
+    price = soup.select_one(".price")
 
-price = soup.select_one(".price")
+    assert price is not None
+    assert price.get_text(strip=True) == "15 990 ₸"
 
-if price:
-    print("Найденная цена:", price.get_text(strip=True))
-else:
-    print("Цена не найдена")
+
+def test_price_not_found():
+    html = """
+    <html>
+        <body>
+            <h1>Игровая мышь</h1>
+        </body>
+    </html>
+    """
+
+    soup = BeautifulSoup(html, "html.parser")
+    price = soup.select_one(".price")
+
+    assert price is None
+
+
+def test_multiple_prices():
+    html = """
+    <span class="price">15 990 ₸</span>
+    <span class="price">20 000 ₸</span>
+    """
+
+    soup = BeautifulSoup(html, "html.parser")
+    prices = soup.select(".price")
+
+    assert len(prices) == 2
