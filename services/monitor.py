@@ -1,3 +1,4 @@
+from services.google_sheets import save_to_google_sheets
 from services.storage import save_price
 from services.telegram_bot import send_message
 import csv
@@ -42,3 +43,4 @@ def check_price(product, price):
         print("Цена не изменилась")
 
     save_price(product, price)
+    save_to_google_sheets(product, price)

@@ -1,50 +1,66 @@
+
 # PriceMonitor
 
-Python-проект для автоматического отслеживания изменения цен на товары.
+Python-проект для отслеживания изменения цен на товары.
 
 ## Возможности
 
 - Получение цены со страницы товара.
 - Сравнение текущей цены с предыдущей.
 - Сохранение истории цен в CSV.
-- Отправка уведомлений в Telegram при изменении цены.
+- Запись данных в Google Sheets.
+- Уведомления в Telegram при изменении цены.
 - Автоматический запуск через Windows Task Scheduler.
-- Тестирование с помощью pytest.
 
 ## Технологии
 
 - Python 3.12
 - Requests
 - BeautifulSoup4
-- python-dotenv
-- Pytest
+- Google Sheets API
+- gspread
 - Telegram Bot API
+- CSV
+- Pytest
+
+## Структура проекта
+
+```text
+PriceMonitor/
+├── services/
+│   ├── parser.py
+│   ├── storage.py
+│   ├── monitor.py
+│   ├── telegram_bot.py
+│   └── google_sheets.py
+├── main.py
+├── product.html
+├── test_parser.py
+├── run.bat
+├── .env
+├── .gitignore
+├── credentials.json
+└── README.md
+```
 
 ## Установка
 
-Клонируйте репозиторий:
+Установить зависимости:
 
 ```bash
-git clone https://github.com/idristokhtahunov-wq/PriceMonitor.git
-cd PriceMonitor
+python -m pip install requests beautifulsoup4 python-dotenv pytest gspread google-auth
 ```
 
-Установите зависимости:
+## Настройка
 
-```bash
-python -m pip install requests beautifulsoup4 python-dotenv pytest
-```
+1. Создать Telegram-бота через BotFather.
+2. Настроить переменные окружения в `.env`.
+3. Создать Google Cloud Service Account.
+4. Подключить Google Sheets API.
+5. Предоставить сервисному аккаунту доступ к таблице.
+6. Поместить файл credentials.json в корневую папку проекта.
 
-## Настройка Telegram
-
-Создайте файл `.env` в корневой папке проекта:
-
-```env
-TELEGRAM_BOT_TOKEN=your_bot_token
-TELEGRAM_CHAT_ID=your_chat_id
-```
-
-Не публикуйте файл `.env` и не передавайте токен другим людям.
+**Важно:** `.env` и `credentials.json` содержат секретные данные. Их нельзя публиковать на GitHub.
 
 ## Запуск
 
@@ -58,14 +74,8 @@ python main.py
 python -m pytest -v
 ```
 
-## Хранение данных
+## Результат
 
-История цен сохраняется в файл `prices.csv`.
+PriceMonitor умеет отслеживать изменение цены, сохранять историю и отправлять уведомления в Telegram.
 
-## Текущий статус
-
-Проект находится в стадии разработки. Для демонстрации парсинга используется локальная HTML-страница `product.html`. Подключение Google Sheets и поддержка реальных источников цен планируются в следующих версиях.
-
-## Автор
-
-Учебный проект PriceMonitor.
+Сейчас для демонстрации используется локальная HTML-страница. Для реальных товаров необходимо использовать источники, разрешающие автоматизированный доступ.
